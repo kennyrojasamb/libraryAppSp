@@ -1,0 +1,964 @@
+/* ==========================================
+   BIBLIOTECA — CSS UNIFICATO
+   Copre: home, catalogo, dashboard, login,
+          tabelle, form, admin, user area
+   ========================================== */
+
+/* ==========================================
+   VARIABILI (sistema unico)
+   ========================================== */
+:root {
+    /* Colori principali */
+    --gold:            #b8963e;   /* oro principale */
+    --gold-light:      #d4b06a;   /* oro chiaro */
+    --dark:            #1a2744;   /* blu scuro */
+    --dark-mid:        #2c3e6b;   /* blu medio */
+    --offwhite:        #f5f3ee;   /* grigio caldo */
+    --white:           #ffffff;
+    --gray:            #888888;
+    --border:          #dddddd;
+
+    /* Alias compatibilità col CSS globale precedente */
+    --blu-scuro:       var(--dark);
+    --blu-medio:       var(--dark-mid);
+    --oro:             var(--gold);
+    --oro-chiaro:      var(--gold-light);
+    --bianco:          var(--white);
+    --grigio-chiaro:   var(--offwhite);
+    --grigio-testo:    var(--gray);
+    --rosso-errore:    #dc3545;
+}
+
+/* ==========================================
+   RESET & BASE
+   ========================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--white);
+    color: var(--dark);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================
+   TOPBAR (solo home/globale)
+   ========================================== */
+.topbar {
+    background: var(--dark);
+    color: #fff;
+    font-size: 11px;
+    font-family: Arial, sans-serif;
+    padding: 6px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar-left {
+    color: #aaa;
+    letter-spacing: .05em;
+}
+
+.topbar a {
+    color: #aaa;
+    margin-left: 14px;
+    font-size: 11px;
+}
+
+/* ==========================================
+   NAVBAR
+   Supporta sia classi Bootstrap (.navbar-biblioteca)
+   sia la navbar custom della home (nav / .nav-logo)
+   ========================================== */
+
+/* — Navbar custom (home) — */
+nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.nav-logo {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--dark);
+    padding: 18px 24px 18px 0;
+    border-right: 1px solid var(--border);
+    margin-right: 8px;
+    font-family: Arial, sans-serif;
+}
+
+.nav-items {
+    display: flex;
+    gap: 0;
+    flex: 1;
+    align-items: center;
+}
+
+.nav-item {
+    padding: 18px;
+    font-size: 12px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-family: Arial, sans-serif;
+    font-weight: 600;
+    color: var(--dark);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: border-color .2s;
+    white-space: nowrap;
+    display: block;
+}
+
+.nav-item:hover {
+    border-bottom-color: var(--gold);
+}
+
+.nav-item.active {
+    border-bottom-color: var(--dark);
+}
+
+/* Barra ricerca nel nav */
+.nav-search-form {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    margin: 10px 0 10px 15px;
+}
+
+.nav-search-form input {
+    border: none;
+    outline: none;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-family: Arial, sans-serif;
+    width: 200px;
+}
+
+.nav-search-form button {
+    background: none;
+    border: none;
+    padding: 6px 10px;
+    cursor: pointer;
+    color: var(--gray);
+    font-size: 14px;
+    transition: color .2s;
+}
+
+.nav-search-form button:hover {
+    color: var(--gold);
+}
+
+/* Bottoni nav destra */
+.nav-btn {
+    padding: 8px 16px;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-family: Arial, sans-serif;
+    font-weight: 600;
+    border: 1px solid var(--dark);
+    margin-left: 8px;
+    transition: all .2s;
+    white-space: nowrap;
+    cursor: pointer;
+    background: transparent;
+}
+
+.nav-btn:hover {
+    background: var(--dark);
+    color: #fff;
+}
+
+.nav-btn-gold {
+    background: var(--gold);
+    color: #fff;
+    border-color: var(--gold);
+}
+
+.nav-btn-gold:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+}
+
+/* — Navbar Bootstrap (.navbar-biblioteca) — */
+.navbar-biblioteca {
+    background-color: var(--dark) !important;
+    padding: 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,.3);
+}
+
+.navbar-biblioteca .navbar-brand {
+    color: var(--gold) !important;
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 15px 20px;
+}
+
+.navbar-biblioteca .nav-link {
+    color: rgba(255,255,255,.85) !important;
+    font-size: .9rem;
+    letter-spacing: .5px;
+    padding: 20px 15px !important;
+    text-transform: uppercase;
+    transition: color .3s;
+}
+
+.navbar-biblioteca .nav-link:hover {
+    color: var(--gold) !important;
+}
+
+.navbar-biblioteca .nav-link.active {
+    color: var(--gold) !important;
+    border-bottom: 2px solid var(--gold);
+}
+
+.btn-area-bibliotecari {
+    background-color: var(--dark-mid);
+    color: var(--white) !important;
+    border: 1px solid var(--gold);
+    padding: 8px 16px !important;
+    margin: 10px 5px;
+    border-radius: 0;
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    transition: all .3s;
+}
+
+.btn-area-bibliotecari:hover {
+    background-color: var(--gold);
+    color: var(--dark) !important;
+}
+
+/* ==========================================
+   HERO
+   ========================================== */
+.hero,
+.hero-section {
+    position: relative;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-mid) 100%);
+    color: var(--white);
+    overflow: hidden;
+}
+
+/* Altezza: la home usa 500px fisso, gli altri template usano padding */
+.hero            { height: 500px; display: flex; align-items: flex-end; }
+.hero-section    { padding: 80px 0; }
+
+/* Icona decorativa */
+.hero::before {
+    content: '📚';
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 180px;
+    opacity: .08;
+    pointer-events: none;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90" opacity="0.03">📚</text></svg>');
+    background-size: 200px;
+    pointer-events: none;
+}
+
+/* Overlay sfumatura (home) */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.7) 0%, rgba(0,0,0,.1) 70%);
+}
+
+/* Contenuto hero (home) */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 40px 56px;
+    max-width: 700px;
+}
+
+.hero-tag {
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    font-family: Arial, sans-serif;
+    margin-bottom: 12px;
+}
+
+.hero-title,
+.hero-titolo {
+    font-size: clamp(26px, 4vw, 38px);
+    color: var(--white);
+    line-height: 1.15;
+    font-weight: 400;
+    margin-bottom: 16px;
+}
+
+/* Versione bold per gli altri template */
+.hero-titolo {
+    font-weight: bold;
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+
+.hero-sub,
+.hero-sottotitolo {
+    font-size: 14px;
+    color: rgba(255,255,255,.65);
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.hero-sottotitolo {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,.8);
+}
+
+/* Barra di ricerca nell'hero */
+.hero-search {
+    display: flex;
+    max-width: 560px;
+}
+
+.hero-search input,
+.hero-search .form-control {
+    flex: 1;
+    border: none;
+    padding: 13px 20px;
+    font-size: 14px;
+    outline: none;
+    border-radius: 0;
+}
+
+.hero-search button,
+.hero-search .btn-cerca {
+    background: var(--gold);
+    color: #fff;
+    border: none;
+    border-radius: 0;
+    padding: 13px 24px;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.hero-search button:hover,
+.hero-search .btn-cerca:hover {
+    background: var(--gold-light);
+}
+
+
+/*modificato*/
+
+
+/* Il contenitore che tiene insieme tutto */
+.col-md-4 {
+  display: flex;
+  border: 1px solid #ddd;
+  border-radius: 12px; /* Angoli molto arrotondati come nell'immagine */
+  overflow: hidden;    /* Taglia gli angoli degli elementi interni */
+  max-width: 500px;
+}
+
+/* Il campo di testo (lato sinistro) */
+.col-md-4 input {
+  flex-grow: 1;
+  border: none;
+  padding: 12px 20px;
+  outline: none;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Il pulsante blu (lato destro) */
+.col-md-4 button,
+.col-md-4 .btn-cerca {
+  background-color: #007bff; /* Il blu acceso dell'immagine */
+  color: white;
+  border: none;
+  padding: 0 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+/* Effetto al passaggio del mouse sul tasto */
+.col-md-4r button:hover {
+  background-color: #0056b3;
+}
+
+/* ==========================================
+   NEWS BAR / INFO RAPIDE
+   ========================================== */
+.news-bar,
+.info-rapide {
+    background: var(--offwhite);
+    border-bottom: 1px solid var(--border);
+    padding: 11px 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+.info-rapide {
+    background-color: var(--dark-mid);
+    color: var(--white);
+    padding: 15px 0;
+}
+
+.news-label {
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: 10px;
+    white-space: nowrap;
+    color: var(--dark);
+}
+
+.news-text {
+    color: var(--dark);
+    flex: 1;
+}
+
+.news-link {
+    color: var(--gold);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.info-rapide .info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 15px;
+    border-right: 1px solid rgba(255,255,255,.2);
+}
+
+.info-rapide .info-item:last-child {
+    border-right: none;
+}
+
+.info-rapide .info-label {
+    font-size: .75rem;
+    text-transform: uppercase;
+    color: var(--gold);
+    letter-spacing: .5px;
+}
+
+.info-rapide .info-value {
+    font-size: .9rem;
+}
+
+/* ==========================================
+   SEZIONI
+   ========================================== */
+.section {
+    padding: 56px 40px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+}
+
+.section-title {
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: .02em;
+}
+
+.section-link {
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-family: Arial, sans-serif;
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.section-link:hover {
+    text-decoration: underline;
+}
+
+.sezione-titolo {
+    color: var(--dark);
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--gold);
+    margin-bottom: 25px;
+}
+
+/* ==========================================
+   CARDS LIBRI
+   ========================================== */
+
+/* Grid (home) */
+.libri-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+}
+
+/* Card base — usata in entrambi i layout */
+.libro-card {
+    border: 1px solid var(--border);
+    border-radius: 0;
+    background: var(--white);
+    transition: box-shadow .2s, transform .2s;
+    height: 100%;
+}
+
+.libro-card:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,.12);
+    transform: translateY(-3px);
+}
+
+/* Costola (home) */
+.libro-spine {
+    background: linear-gradient(135deg, var(--dark), var(--dark-mid));
+    color: var(--gold-light);
+    padding: 10px 12px;
+    font-size: 9px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-family: Arial, sans-serif;
+}
+
+/* Header Bootstrap (altri template) */
+.libro-card .card-header {
+    background-color: var(--dark);
+    color: var(--gold);
+    border-radius: 0 !important;
+    padding: 10px 15px;
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.libro-body,
+.libro-card .card-body {
+    padding: 14px;
+}
+
+.libro-titolo,
+.libro-card .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.libro-autore,
+.libro-card .card-autore {
+    font-size: 12px;
+    color: var(--gold);
+    font-style: italic;
+    margin-bottom: 8px;
+}
+
+.libro-isbn {
+    font-size: 11px;
+    color: var(--gray);
+    font-family: Arial, sans-serif;
+    margin-bottom: 12px;
+}
+
+/* ==========================================
+   BOTTONI
+   ========================================== */
+.btn-prenota {
+    display: inline-block;
+    padding: 7px 16px;
+    border: 1px solid var(--dark);
+    color: var(--dark);
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-family: Arial, sans-serif;
+    font-weight: 600;
+    border-radius: 0;
+    text-decoration: none;
+    transition: all .2s;
+    cursor: pointer;
+    background: transparent;
+}
+
+.btn-prenota:hover {
+    background: var(--dark);
+    color: #fff !important;
+}
+
+.btn-primario {
+    background-color: var(--dark);
+    color: var(--gold) !important;
+    border: none;
+    border-radius: 0;
+    padding: 10px 25px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    font-size: .9rem;
+    transition: all .3s;
+    cursor: pointer;
+}
+
+.btn-primario:hover {
+    background-color: var(--dark-mid);
+}
+
+.btn-oro {
+    background-color: var(--gold);
+    color: var(--dark) !important;
+    border: none;
+    border-radius: 0;
+    padding: 10px 25px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    font-weight: bold;
+    transition: all .3s;
+    cursor: pointer;
+}
+
+.btn-oro:hover {
+    background-color: var(--gold-light);
+}
+
+/* ==========================================
+   QUOTE
+   ========================================== */
+.quote-section {
+    padding: 56px 40px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--offwhite);
+}
+
+.quote-text {
+    font-size: 20px;
+    line-height: 1.7;
+    max-width: 720px;
+    margin: 0 auto;
+    color: var(--dark);
+    font-style: italic;
+}
+
+.quote-source {
+    margin-top: 20px;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: Arial, sans-serif;
+}
+
+/* ==========================================
+   DASHBOARD ADMIN / USER
+   ========================================== */
+.dashboard-card {
+    border: none;
+    border-radius: 0;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 2px 8px rgba(0,0,0,.1);
+    transition: all .3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,.15);
+}
+
+.dashboard-card .numero {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+.dashboard-card .etichetta {
+    font-size: .85rem;
+    text-transform: uppercase;
+    color: var(--gray);
+    letter-spacing: .5px;
+}
+
+.dashboard-card .icona {
+    font-size: 2rem;
+    opacity: .3;
+}
+
+/* ==========================================
+   TABELLE
+   ========================================== */
+.tabella-biblioteca {
+    background-color: var(--white);
+    box-shadow: 0 2px 8px rgba(0,0,0,.1);
+}
+
+.tabella-biblioteca thead {
+    background-color: var(--dark);
+    color: var(--gold);
+    text-transform: uppercase;
+    font-size: .85rem;
+    letter-spacing: .5px;
+}
+
+.tabella-biblioteca tbody tr:hover {
+    background-color: #f0f4ff;
+}
+
+/* ==========================================
+   FORM
+   ========================================== */
+.form-biblioteca .form-control,
+.form-biblioteca .form-select {
+    border-radius: 0;
+    border: 1px solid #ddd;
+    padding: 10px 15px;
+}
+
+.form-biblioteca .form-control:focus,
+.form-biblioteca .form-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 .2rem rgba(184,150,62,.25);
+}
+
+.form-biblioteca label {
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--dark);
+    margin-bottom: 5px;
+}
+
+/* ==========================================
+   ALERTS
+   ========================================== */
+.alert {
+    border-radius: 0;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    border-left-color: #28a745;
+}
+
+.alert-danger {
+    border-left-color: var(--rosso-errore);
+}
+
+/* ==========================================
+   RISULTATI RICERCA
+   ========================================== */
+.search-results-info {
+    padding: 12px 40px;
+    background: #fff3cd;
+    border-bottom: 1px solid #ffc107;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.search-results-info a {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+
+
+/* ==========================================
+   LOGIN PAGE
+   ========================================== */
+.login-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-mid) 100%);
+    display: flex;
+    align-items: center;
+}
+
+.login-card {
+    border: none;
+    border-radius: 0;
+    box-shadow: 0 10px 40px rgba(0,0,0,.3);
+}
+
+.login-card .card-header {
+    background-color: var(--dark);
+    color: var(--gold);
+    text-align: center;
+    padding: 25px;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    border-radius: 0 !important;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+footer,
+.footer-biblioteca {
+    background: var(--dark);
+    color: rgba(255,255,255,.55);
+    padding: 48px 40px 28px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    margin-top: 0;
+}
+
+.footer-biblioteca {
+    padding: 40px 0 20px;
+    margin-top: 60px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 36px;
+}
+
+.footer-logo {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.footer-address {
+    line-height: 1.8;
+    font-size: 12px;
+}
+
+.footer-col h5,
+.footer-biblioteca h6 {
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+    font-weight: 700;
+}
+
+.footer-biblioteca h6 {
+    font-size: .85rem;
+    letter-spacing: 1px;
+}
+
+.footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.footer-col li a,
+.footer-biblioteca a {
+    color: rgba(255,255,255,.55);
+    font-size: 12px;
+    text-decoration: none;
+    transition: color .2s;
+}
+
+.footer-col li a:hover,
+.footer-biblioteca a:hover {
+    color: var(--gold-light);
+}
+
+.footer-biblioteca p,
+.footer-biblioteca li {
+    font-size: .85rem;
+    line-height: 1.8;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: rgba(255,255,255,.3);
+    margin-top: 30px;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 768px) {
+    nav {
+        padding: 0 16px;
+        flex-wrap: wrap;
+    }
+
+    .nav-items {
+        flex-wrap: wrap;
+    }
+
+    .topbar,
+    .news-bar,
+    .info-rapide {
+        padding: 8px 16px;
+    }
+
+    .hero-content {
+        padding: 0 16px 32px;
+    }
+
+    .hero-title,
+    .hero-titolo {
+        font-size: 26px;
+    }
+
+    .hero-section {
+        padding: 48px 0;
+    }
+
+    .section,
+    .section-biblioteca {
+        padding: 32px 16px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .footer-biblioteca {
+        padding: 32px 16px 16px;
+    }
+}

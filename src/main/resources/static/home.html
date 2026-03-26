@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BiblioMeta - La tua Libreria Online</title>
+    <link rel="stylesheet" href="/css/home.css" />
+</head>
+<body class="selection:bg-lu-red selection:text-white">
+
+    <!-- Top Bar -->
+    <div class="bg-white border-b border-gray-100 py-2">
+        <div class="lu-container flex justify-between items-center">
+            <div class="flex gap-4">
+                <a href="#" class="top-bar-link">
+                    <div id="truck-icon"></div>
+                    Spedizione gratuita a partire da € 25
+                </a>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="#" class="top-bar-link font-bold">
+                    <div id="headphones-icon"></div>
+                    Assistenza
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white py-6">
+        <div class="lu-container flex items-center justify-between gap-8">
+            <a href="/hom" class="flex items-center gap-1 shrink-0">
+                <div id="lu-logo-icon" class="text-lu-blue"></div>
+                <span class="text-[28px] font-bold tracking-tight text-lu-blue">
+                    Biblio<span class="text-lu-red">Meta</span>
+                </span>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="flex-1 max-w-[600px] relative">
+                <div class="search-bar-rounded px-6 py-1">
+                    <input type="text" id="search-input"
+                        placeholder="Cerca per titolo, autore, ISBN..."
+                        class="w-full py-2 focus:outline-none text-[15px] placeholder-gray-400"
+                        autocomplete="off" />
+                    <button id="search-btn"
+                        class="p-2 text-white bg-lu-red rounded-full hover:bg-red-700 transition-colors">
+                        <div id="search-icon"></div>
+                    </button>
+                </div>
+                <div id="search-suggestions"
+                    class="hidden absolute top-full left-0 right-0 bg-white shadow-xl rounded-b-2xl border border-gray-100 z-[100] mt-1 overflow-hidden">
+                </div>
+            </div>
+
+            <!-- User Actions -->
+            <div class="flex items-center gap-6">
+                <a href="#" class="flex items-center gap-2 text-lu-blue hover:text-lu-red transition-colors">
+                    <div id="user-icon"></div>
+                    <span class="text-[14px] font-medium">Accedi</span>
+                </a>
+                <a href="#" id="cart-link" class="flex items-center gap-2 text-lu-blue hover:text-lu-red transition-colors">
+                    <div id="cart-icon"></div>
+                    <span class="text-[14px] font-medium">Carrello (<span id="cart-count">0</span>)</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="mt-4 border-t border-gray-100">
+            <div class="lu-container flex justify-between items-center" id="main-menu"></div>
+        </nav>
+    </header>
+
+    <!-- API Status Banner -->
+    <div id="api-status-banner" class="hidden">
+        <div class="lu-container py-2 text-center text-[13px]" id="api-status-text"></div>
+    </div>
+
+    <main class="lu-container py-8">
+        <!-- Hero -->
+        <section id="hero-banner-section" class="hero-banner mb-12 p-12">
+            <div class="flex-1">
+                <div class="text-lu-blue mb-6">
+                    <h1 class="text-5xl font-black italic mb-2">BiblioMeta</h1>
+                    <p class="text-2xl font-bold leading-tight">
+                        La tua biblioteca digitale.<br>
+                        <span class="text-lu-red">Cerca, prenota, leggi.</span>
+                    </p>
+                </div>
+                <div id="stats-bar" class="flex gap-8 mt-8">
+                    <div class="text-lu-blue">
+                        <div class="text-3xl font-black" id="stat-libri">—</div>
+                        <div class="text-[13px] text-gray-500">Libri disponibili</div>
+                    </div>
+                    <div class="text-lu-blue">
+                        <div class="text-3xl font-black" id="stat-autori">—</div>
+                        <div class="text-[13px] text-gray-500">Autori</div>
+                    </div>
+                    <div class="text-lu-blue">
+                        <div class="text-3xl font-black" id="stat-cat">—</div>
+                        <div class="text-[13px] text-gray-500">Categorie</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <div class="feature-card">
+                <div id="truck-icon-feature" class="text-lu-blue"></div>
+                <div>
+                    <h4 class="text-[14px] font-bold text-lu-blue">Spedizione Gratuita</h4>
+                    <p class="text-[12px] text-gray-500">sopra i 25 euro</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div id="star-icon-feature" class="text-lu-blue"></div>
+                <div>
+                    <h4 class="text-[14px] font-bold text-lu-blue">Bestseller</h4>
+                    <p class="text-[12px] text-lu-red font-bold">libri più venduti</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div id="credit-card-icon-feature" class="text-lu-blue"></div>
+                <div>
+                    <h4 class="text-[14px] font-bold text-lu-blue">Paga in rate</h4>
+                    <p class="text-[12px] text-gray-500">con Scalapay</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div id="ticket-icon-feature" class="text-lu-blue"></div>
+                <div>
+                    <h4 class="text-[14px] font-bold text-lu-blue">Carte Cultura</h4>
+                    <p class="text-[12px] text-gray-500">Nuova edizione 2026</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar -->
+            <aside class="w-full lg:w-64 shrink-0">
+                <div class="bg-white rounded-3xl overflow-hidden mb-6 border border-gray-100 shadow-sm">
+                    <div class="bg-gray-50 px-6 py-4 border-b border-gray-100 font-bold text-[13px] uppercase text-lu-blue">
+                        Categorie
+                    </div>
+                    <ul class="text-[13px]" id="sidebar-nav"></ul>
+                </div>
+
+                <!-- Loading indicator -->
+                <div id="loading-box" class="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm text-center">
+                    <div class="animate-spin inline-block mb-2" id="loading-spinner-icon"></div>
+                    <p class="text-[13px] text-gray-400">Caricamento catalogo...</p>
+                </div>
+            </aside>
+
+            <!-- Content -->
+            <div class="flex-1">
+                <div class="flex justify-between items-end mb-8">
+                    <div>
+                        <h2 class="text-3xl font-bold text-lu-blue mb-1">Catalogo</h2>
+                        <p class="text-[13px] text-gray-500">
+                            <span id="results-count">0</span> libri in
+                            <span id="current-category-label" class="font-bold">Tutti</span>
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <select id="sort-select" class="text-[13px] border border-gray-200 rounded-lg px-3 py-2 text-lu-blue outline-none">
+                            <option value="default">Ordina per...</option>
+                            <option value="title">Titolo A–Z</option>
+                            <option value="price-asc">Prezzo crescente</option>
+                            <option value="price-desc">Prezzo decrescente</option>
+                            <option value="year">Anno recente</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="book-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+                <div id="no-results" class="hidden bg-white rounded-3xl p-12 text-center shadow-sm border border-gray-100">
+                    <div id="book-icon-empty" class="mx-auto mb-4 text-gray-300"></div>
+                    <p class="text-lg font-bold text-gray-400">Nessun libro trovato.</p>
+                    <p class="text-sm text-gray-400 mt-2">Prova a cambiare categoria o termini di ricerca.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Book Detail Modal -->
+    <div id="book-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="modal-overlay"></div>
+        <div class="bg-white w-full max-w-5xl rounded-sm overflow-hidden relative shadow-2xl flex flex-col max-h-[95vh] z-10">
+            <div class="bg-gray-50 px-8 py-4 border-b border-gray-100 flex items-center justify-between">
+                <div id="modal-breadcrumb" class="text-[12px] text-gray-400 flex items-center gap-2"></div>
+                <button id="close-modal-btn" class="p-2 hover:bg-gray-200 rounded-full transition-colors">
+                    <div id="close-icon"></div>
+                </button>
+            </div>
+            <div class="flex flex-col md:flex-row overflow-y-auto">
+                <!-- Book cover placeholder -->
+                <div class="md:w-2/5 p-8 flex items-start justify-center">
+                    <div id="modal-cover-box"
+                        class="w-full max-w-[280px] h-[380px] rounded-xl flex flex-col items-center justify-center p-8 text-center shadow-lg">
+                        <div id="modal-cover-title" class="text-xl font-bold mb-3 leading-tight"></div>
+                        <div id="modal-cover-author" class="text-sm opacity-75"></div>
+                    </div>
+                </div>
+                <div class="md:w-3/5 p-8">
+                    <div class="mb-6">
+                        <span id="modal-cat-badge"
+                            class="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-red-50 text-lu-red mb-3"></span>
+                        <h2 id="modal-title" class="text-[28px] font-bold text-lu-blue leading-tight mb-3"></h2>
+                        <div class="flex items-center gap-2 text-[15px]">
+                            <span class="text-gray-500">di</span>
+                            <span id="modal-author" class="text-lu-blue font-medium"></span>
+                            <span class="text-gray-300">·</span>
+                            <span id="modal-naz" class="text-[13px] text-gray-400"></span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 mb-6">
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <div class="text-[11px] text-gray-400 uppercase mb-1">Anno</div>
+                            <div id="modal-anno" class="text-lu-blue font-bold"></div>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <div class="text-[11px] text-gray-400 uppercase mb-1">Categoria</div>
+                            <div id="modal-categoria" class="text-lu-blue font-bold"></div>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <div class="text-[11px] text-gray-400 uppercase mb-1">ISBN</div>
+                            <div id="modal-isbn" class="text-lu-blue font-bold text-[13px] font-mono"></div>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <div class="text-[11px] text-gray-400 uppercase mb-1">Prezzo</div>
+                            <div id="modal-prezzo" class="text-lu-red font-black text-xl italic"></div>
+                        </div>
+                    </div>
+                    <div class="bg-lu-blue/5 rounded-xl p-5 mb-6 border border-lu-blue/10">
+                        <div class="text-[13px] text-lu-blue font-bold mb-1">Disponibilità</div>
+                        <div class="text-[13px] text-gray-600">✓ Disponibile — spedizione in 24/48h</div>
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <button id="modal-add-cart"
+                            class="w-full bg-lu-blue text-white py-4 rounded-full font-bold hover:bg-lu-red transition-all text-[14px] uppercase shadow-lg">
+                            Aggiungi al carrello
+                        </button>
+                        <button
+                            class="w-full border border-gray-200 text-lu-blue py-3 rounded-full font-bold hover:border-lu-blue transition-all text-[14px]">
+                            ♡ Aggiungi alla wishlist
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer" class="hidden fixed inset-0 z-[200] flex justify-end">
+        <div class="absolute inset-0 bg-black/40" id="cart-overlay"></div>
+        <div class="relative bg-white w-full max-w-md h-full shadow-2xl flex flex-col">
+            <div class="flex items-center justify-between px-6 py-5 border-b border-gray-100">
+                <h3 class="text-[18px] font-bold text-lu-blue">Carrello</h3>
+                <button id="close-cart-btn" class="p-2 hover:bg-gray-100 rounded-full">✕</button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-4"></div>
+            <div class="px-6 py-5 border-t border-gray-100">
+                <div class="flex justify-between text-[15px] font-bold text-lu-blue mb-4">
+                    <span>Totale</span>
+                    <span id="cart-total">€ 0,00</span>
+                </div>
+                <button class="w-full bg-lu-red text-white py-4 rounded-full font-bold text-[14px] uppercase hover:bg-red-700 transition-colors">
+                    Procedi al checkout →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-12 py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <span class="text-xl font-bold text-lu-blue">Biblio<span class="text-lu-red">Meta</span></span>
+                    <p class="text-sm text-gray-500 leading-relaxed mt-4">
+                        La tua libreria online collegata direttamente all'API Spring Boot.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm uppercase mb-6">Servizio Clienti</h4>
+                    <ul class="text-sm text-gray-500 space-y-3">
+                        <li><a href="#" class="hover:text-lu-red">Aiuto e FAQ</a></li>
+                        <li><a href="#" class="hover:text-lu-red">Contatti</a></li>
+                        <li><a href="#" class="hover:text-lu-red">Spedizioni</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm uppercase mb-6">Informazioni</h4>
+                    <ul class="text-sm text-gray-500 space-y-3">
+                        <li><a href="#" class="hover:text-lu-red">Chi siamo</a></li>
+                        <li><a href="#" class="hover:text-lu-red">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-lu-red">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm uppercase mb-6">API Status</h4>
+                    <div id="footer-api-status" class="text-sm text-gray-500">
+                        <div class="flex items-center gap-2">
+                            <span id="api-dot" class="inline-block w-2 h-2 rounded-full bg-gray-300"></span>
+                            <span id="api-status-label">Verifica in corso...</span>
+                        </div>
+                        <p class="mt-2 text-[11px] font-mono text-gray-400">/api/libri</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-100 pt-8 text-center text-xs text-gray-400">
+                <p>© 2026 BiblioMeta — Progetto scolastico · API Spring Boot</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

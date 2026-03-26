@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+
+
+<head>
+    <meta charset="UTF-8">
+    <title>Autori - Biblioteca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/biblioteca.css}" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="topbar">
+        <span>BIBLIOTECA COMUNALE</span>
+        <div>
+            <a href="/login">Accedi</a>
+            <a href="/registrati">Registrati</a>
+        </div>
+    </div>
+
+    <nav>
+        <div class="nav-items">
+            <a href="/catalogo" class="nav-logo">Biblioteca</a>
+            <a href="/catalogo" class="nav-item">Catalogo</a>
+            <a href="/lista-autori" class="nav-item" style="border-bottom-color: var(--dark);">
+                Autori
+            </a>
+
+        </div>
+
+        <div style="display:flex; align-items:center;">
+            <a href="/login" class="nav-btn">
+                Area Bibliotecari
+            </a>
+            <a href="/login" class="nav-btn nav-btn-gold">
+                Accedi
+            </a>
+        </div>
+
+    </nav>
+
+
+
+
+    </div>
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;" ;>
+        <p class="nav-item">
+            Esplora gli autori presenti nel nostro catalogo
+        </p>
+        <div>
+            <form th:action="@{/catalogoAut}" method="get" class="input-group">
+                <input type="text" name="keyword" th:value="${keyword}" class="form-control"
+                    placeholder="Cerca nome...">
+                <button class="btn btn-outline-secondary" type="submit">Cerca</button>
+                <a th:href="@{/catalogoAut}" class="btn btn-outline-danger">Reset</a>
+            </form>
+
+
+            <span class="risultati-count" th:if="${autori != null}" th:text="${#lists.size(autori)} + ' risultati'">
+            </span>
+
+        </div>
+
+
+        <table class="table table-hover shadow-sm bg-white">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Nazionalità</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="autore : ${autori}">
+                    <td th:text="${autore.id}"></td>
+                    <td th:text="${autore.nome}"></td>
+                    <td th:text="${autore.nazionalita}"></td>
+
+                </tr>
+                <tr th:if="${#lists.isEmpty(autori)}">
+                    <td colspan="4" class="text-center text-muted">
+                        Nessun autore trovato
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <footer>
+        © 2026 Biblioteca Comunale
+    </footer>
+
+</body>
+
+</html>

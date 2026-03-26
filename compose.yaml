@@ -1,0 +1,24 @@
+name: biblioteca_git
+
+services:
+  mariadb:
+    image: 'mariadb:latest'
+    container_name: biblioteca_git
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: biblioteca_git
+      MYSQL_USER: biblioteca_git
+      MYSQL_PASSWORD: password
+    ports:
+      - "3307:3306"
+    volumes:
+      - biblioteca_git:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  biblioteca_git:

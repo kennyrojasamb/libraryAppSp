@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<body>
+
+    <nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-biblioteca">
+        <div class="container">
+
+            <!-- Logo -->
+            <a class="navbar-brand" href="/">
+                Biblioteca
+            </a>
+
+            <!-- Toggle mobile -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <!-- Link principali -->
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/catalogo">
+                            Catalogo
+                        </a>
+                    </li>
+
+                    <!-- Solo ADMIN e USER -->
+                    <li class="nav-item" sec:authorize="hasAnyRole('ADMIN','USER')">
+                        <a class="nav-link" href="/autori">
+                            Autori
+                        </a>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasAnyRole('ADMIN','USER')">
+                        <a class="nav-link" href="/libri">
+                            Libri
+                        </a>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasAnyRole('ADMIN')">
+                        <a class="nav-link" href="/utenti">
+                            Utenti
+                        </a>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasAnyRole('ADMIN','USER')">
+                        <a class="nav-link" href="/prestiti">
+                            Prestiti
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Lato destro -->
+                <ul class="navbar-nav">
+
+                    <!-- Utente loggato -->
+                    <li class="nav-item" sec:authorize="hasRole('UTENTE')">
+                        <a class="nav-link" href="/miei-prestiti">
+                            I miei Prestiti
+                        </a>
+                    </li>
+
+                    <!-- Area Admin -->
+                    <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                        <a class="nav-link btn-area-bibliotecari" href="/admin">
+                            Admin  
+                        </a>
+                    </li>
+
+                    <!-- Non loggato -->
+                    <li class="nav-item" sec:authorize="isAnonymous()">
+                        <a class="nav-link btn-area-bibliotecari" href="/login">
+                            Accedi  
+                        </a>
+                    </li>
+
+                    <!-- Logout -->
+                    <li class="nav-item" sec:authorize="isAuthenticated()">
+                        <form method="post" action="/logout" class="d-inline">
+                            <button type="submit" class="nav-link btn-area-bibliotecari" style="cursor:pointer;">
+                                Logout
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+</body>
+
+</html>

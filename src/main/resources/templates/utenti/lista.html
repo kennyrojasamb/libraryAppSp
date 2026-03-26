@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Utenti - Biblioteca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/biblioteca.css}" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container mt-4">
+
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}">
+        </div>
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}">
+        </div>
+
+        <div class="d-flex justify-content-between mb-4">
+            <h2>Utenti</h2>
+            <a href="/utenti/nuovo" class="btn btn-success">
+                + Nuovo Utente
+            </a>
+        </div>
+
+        <table class="table table-hover shadow-sm bg-white">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Data Iscrizione</th>
+                    <th>Azioni</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="utente : ${utenti}">
+                    <td th:text="${utente.id}"></td>
+                    <td th:text="${utente.nome}"></td>
+                    <td th:text="${utente.email}"></td>
+                    <td th:text="${utente.dataIscrizione}"></td>
+                    <td>
+                        <a th:href="@{/utenti/modifica/{id}(id=${utente.id})}" class="btn btn-sm btn-warning">
+                            Modifica
+                        </a>
+                        <a th:href="@{/utenti/elimina/{id}(id=${utente.id})}" class="btn btn-sm btn-danger"
+                            onclick="return confirm('Sei sicuro?')">
+                            Elimina
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(utenti)}">
+                    <td colspan="5" class="text-center text-muted">
+                        Nessun utente trovato
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+    </script>
+</body>
+
+</html>

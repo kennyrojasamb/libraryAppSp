@@ -1,0 +1,67 @@
+Fase
+Fase 1 - Setup ambiente
+Fase 2 - Docker + MariaDB
+   avviare contanier : docker-compose up -d
+Fase 3 - Entità JPA
+Fase 4 - Repository + Service
+Fase 5 - Controller + Security
+Fase 6 - Testing + Consegna
+
+si debre crere la struttura:
+src/main/java/com/example/biblioteca/
+├── model/
+├── dto/
+├── repository/
+├── service/
+├── controller/
+└── BibliotecaApplication.java  ← già esiste
+
+
+---per rilaciare srping :
+mvn spring-boot:run
+
+docker-compose down    # ferma i container, dati salvi 
+docker-compose up -d   # riavvia tutto, dati intatti
+--- controlla che il container MariaDB stia girando:
+docker ps
+
+
+-------------------------------------
+Security in BibliotecaApplication
+
+Come funziona JWT - (TRADIZIONALE SPRING boot UTILIZATA -)
+1. Client manda POST /api/auth/login
+   con username e password
+           ↓
+2. Spring Security verifica le credenziali
+           ↓
+3. Se corrette → genera un TOKEN JWT
+   es: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiJ9.xxx
+           ↓
+4. Client salva il token e lo manda
+   in ogni richiesta successiva nell'header:
+   Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
+           ↓
+5. Spring Security valida il token
+   e permette o blocca la richiesta
+
+
+Cos'è Thymeleaf
+
+Thymeleaf è un template engine — genera pagine HTML dinamiche sul server combinando template HTML con dati del database.
+Controller chiama Service
+        ↓
+Service ritorna dati (es. lista libri)
+        ↓
+Controller passa dati al template
+        ↓
+Thymeleaf combina HTML + dati
+        ↓
+Browser riceve HTML completo
+
+-----------------------------
+per fare dum seguire queste rige: / verifica lstesso
+----------------------------------
+docker exec -i biblioteca_db1 mariadb-dump -u biblioteca_user -p biblioteca_db1 > dump.sql
+docker exec -i biblioteca_db1 mariadb-dump -u root -ppassword biblioteca_db1 > dump_dv.sql
+ls dump_dv.sql per vedere

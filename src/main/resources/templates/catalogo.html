@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biblioteca Comunale</title>
+    <link th:href="@{/css/biblioteca.css}" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <span class="topbar-left">BIBLIOTECA COMUNALE</span>
+        <div>
+            <a href="/login">Accedi</a>
+            <a href="/registrati">Registrati</a>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo"> Biblioteca</div>
+        <div class="nav-items">
+
+            <!-- Cerca nel catalogo con form -->
+            <form method="get" action="/catalogo" class="nav-search-form">
+                <input type="text" name="keyword" th:value="${keyword}" placeholder="Cerca nel catalogo...">
+                <button type="submit">⌕</button>
+            </form>
+
+
+            <!-- Autori -->
+            <a class="nav-item" href="/lista-autori">
+                Autori
+            </a>
+
+        </div>
+
+        <!-- Lato destro -->
+        <div style="display:flex; align-items:center;">
+            <a href="/login" class="nav-btn">
+                Area Bibliotecari
+            </a>
+            <a href="/login" class="nav-btn nav-btn-gold">
+                Accedi
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-tag">Benvenuto</div>
+            <div class="hero-title">
+                Scopri il mondo<br>attraverso i libri
+            </div>
+            <div class="hero-sub">
+                Esplora il nostro catalogo, prenota online
+                e ritira il libro direttamente in biblioteca.
+                La conoscenza è a portata di mano.
+            </div>
+            <form method="get" action="/catalogo" class="hero-search">
+                <input type="text" name="keyword" th:value="${keyword}" placeholder="Cerca nel catalogo...">
+                <button type="submit">Cerca</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- BARRA AVVISO -->
+    <div class="news-bar">
+        <span class="news-label">Orari</span>
+        <span class="news-text">
+            Lun – Ven: 9:00 – 19:00 &nbsp;|&nbsp;
+            Sabato: 9:00 – 13:00 &nbsp;|&nbsp;
+            Domenica: chiuso
+        </span>
+        <a href="/login" class="news-link">
+            Registrati per prenotare →
+        </a>
+    </div>
+
+    <!-- RISULTATI RICERCA -->
+    <div th:if="${cerca}" class="search-results-info">
+        Risultati per: <strong th:text="${cerca}"></strong>
+        &nbsp;—&nbsp;
+        <a href="/catalogo">✖ Cancella ricerca</a>
+    </div>
+
+    <!-- SEZIONE CATALOGO LIBRI -->
+    <div class="section">
+        <div class="section-header">
+            <h2 class="section-title">Catalogo Libri</h2>
+            <a href="/catalogo" class="section-link">
+                Vedi tutto il catalogo →
+            </a>
+        </div>
+
+        <!-- Messaggi -->
+        <div th:if="${successMessage}" style="padding:10px 0; color:green; font-family:Arial; font-size:13px;"
+            th:text="${successMessage}">
+        </div>
+
+        <!-- Grid libri -->
+        <div class="libri-grid">
+            <div th:each="libro : ${libri}" class="libro-card">
+                <div class="libro-spine">
+                    <span th:text="${libro.annoPubblicazione}">
+                    </span>
+                </div>
+                <div class="libro-body">
+                    <div class="libro-titolo" th:text="${libro.titolo}">
+                    </div>
+                    <div class="libro-autore" th:text="${libro.autore?.nome}">
+                    </div>
+                    <div class="libro-isbn" th:text="'ISBN: ' + ${libro.isbn}">
+                    </div>
+                    <a href="/login" class="btn-prenota">
+                        Prenota
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nessun libro -->
+        <div th:if="${#lists.isEmpty(libri)}" style="padding:40px; text-align:center;
+                    color:var(--gray); font-family:Arial;">
+            Nessun libro trovato.
+            <a href="/catalogo" style="color:var(--gold);">
+                Vedi tutto il catalogo
+            </a>
+        </div>
+    </div>
+
+    <!-- CITAZIONE -->
+    <div class="quote-section">
+        <div class="quote-text">
+            La biblioteca è il luogo dove il passato
+            incontra il futuro, dove ogni libro apre
+            una porta verso mondi inesplorati.
+        </div>
+        <div class="quote-source">
+            Biblioteca Comunale — Al servizio della cultura
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">
+                    Biblioteca Comunale
+                </div>
+                <div class="footer-address">
+                    Via Roma 1<br>
+                    00100 Città<br><br>
+                    Tel: 000 000 0000<br>
+                    <a href="mailto:info@biblioteca.it">
+                        info@biblioteca.it
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h5>La Biblioteca</h5>
+                <ul>
+                    <li><a href="/catalogo">Catalogo</a></li>
+                    <li><a href="/lista-autori">Autori</a></li>
+                    <li><a href="/registrati">Registrati</a></li>
+                    <li><a href="/login">Accedi</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Servizi</h5>
+                <ul>
+                    <li><a href="/login">Prestito libri</a></li>
+                    <li><a href="/login">Prenotazione online</a></li>
+                    <li><a href="/login">Area personale</a></li>
+                    <li><a href="/login">Area bibliotecari</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Biblioteca Comunale</span>
+            <span>Privacy · Cookie Policy · Accessibilità</span>
+        </div>
+    </footer>
+
+</body>
+
+</html>

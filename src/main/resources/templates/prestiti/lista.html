@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Prestiti - Biblioteca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/biblioteca.css}" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container mt-4">
+
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}">
+        </div>
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}">
+        </div>
+
+        <div class="d-flex justify-content-between mb-4">
+            <h2>Prestiti</h2>
+            <a href="/prestiti/nuovo" class="btn btn-success">
+                + Nuovo Prestito
+            </a>
+        </div>
+
+        <table class="table table-hover shadow-sm bg-white">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Libro</th>
+                    <th>Utente</th>
+                    <th>Data Inizio</th>
+                    <th>Data Fine Prevista</th>
+                    <th>Restituito</th>
+                    <th>Azioni</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="prestito : ${prestiti}">
+                    <td th:text="${prestito.id}"></td>
+                    <td th:text="${prestito.libro?.titolo}"></td>
+                    <td th:text="${prestito.utente?.nome}"></td>
+                    <td th:text="${prestito.dataInizio}"></td>
+                    <td th:text="${prestito.dataFinePrevista}"></td>
+                    <td>
+                        <span th:if="${prestito.dataRestituzioneEffettiva != null}" class="badge bg-success">
+                            Restituito
+                        </span>
+                        <span th:if="${prestito.dataRestituzioneEffettiva == null}" class="badge bg-danger">
+                            ⏳ In corso
+                        </span>
+                    </td>
+                    <td>
+                        <a th:if="${prestito.dataRestituzioneEffettiva == null}"
+                            th:href="@{/prestiti/restituisci/{id}(id=${prestito.id})}" class="btn btn-sm btn-success"
+                            onclick="return confirm('Confermi la restituzione?')">
+                            Restituisci
+                        </a>
+                        <a th:href="@{/prestiti/elimina/{id}(id=${prestito.id})}" class="btn btn-sm btn-danger"
+                            onclick="return confirm('Sei sicuro?')">
+                            Elimina
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(prestiti)}">
+                    <td colspan="7" class="text-center text-muted">
+                        Nessun prestito trovato
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+    </script>
+</body>
+
+</html>

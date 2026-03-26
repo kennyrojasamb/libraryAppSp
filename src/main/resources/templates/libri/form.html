@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Libro - Biblioteca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/biblioteca.css}" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container mt-4">
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}">
+        </div>
+        
+        <h2 th:text="${libro.id == null} ? 
+            'Nuovo Libro' : 'Modifica Libro'">
+        </h2>
+
+        <div class="card shadow-sm mt-3">
+            <div class="card-body">
+                <form th:action="@{/libri/salva}" th:object="${libro}" method="post">
+
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="mb-3">
+                        <label class="form-label">Titolo *</label>
+                        <input type="text" th:field="*{titolo}" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">ISBN</label>
+                        <input type="text" th:field="*{isbn}" class="form-control" >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Anno Pubblicazione
+                        </label>
+                        <input type="number" th:field="*{annoPubblicazione}" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Autore</label>
+                        <select th:field="*{autore.id}" class="form-select">
+                            <option value="">
+                                -- Seleziona Autore --
+                            </option>
+                            <option th:each="autore : ${autori}" th:value="${autore.id}" th:text="${autore.nome}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            Salva
+                        </button>
+                        <a href="/libri" class="btn btn-secondary">
+                            Annulla
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+    </script>
+</body>
+
+</html>

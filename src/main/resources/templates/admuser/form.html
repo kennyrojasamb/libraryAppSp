@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Nuovo Amministratore - Biblioteca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/biblioteca.css}" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container mt-4">
+        <h2>Nuovo Amministratore</h2>
+
+        <div class="card shadow-sm mt-3">
+            <div class="card-body">
+                <form th:action="@{/admin/salva}" th:object="${admUser}" method="post">
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Username *
+                        </label>
+                        <input type="text" th:field="*{username}" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Password *
+                        </label>
+                        <input type="password" th:field="*{password}" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Ruolo *
+                        </label>
+                        <select th:field="*{roles}" class="form-select">
+                            <option value="ADMIN">
+                                ADMIN
+                            </option>
+                            <option value="USER">
+                                USER
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            Salva
+                        </button>
+                        <a href="/admin" class="btn btn-secondary">
+                             Annulla
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+    </script>
+</body>
+
+</html>
