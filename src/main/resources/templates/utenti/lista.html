@@ -24,7 +24,111 @@
             <a href="/utenti/nuovo" class="btn btn-success">
                 + Nuovo Utente
             </a>
+
         </div>
+
+        <!-- Cerca nel catalogo con form -->
+
+        <!-- <form th:action="@{/autori}" method="get" class="input-group">
+                <input type="text" name="keyword" th:value="${keyword}" class="form-control"
+                    placeholder="Cerca nome...">
+                <button class="btn btn-outline-secondary" type="submit">Cerca</button>
+                <a th:href="@{/autori}" class="btn btn-outline-danger">Reset</a>
+            </form> -->
+
+        <div class="col-md-4">
+            <form class="input-group">
+                <input type="text" id="cercaLibro" class="form-control" placeholder="Cerca nome...">
+
+                <button type="button" id="resetBtn" class="btn btn-outline-danger">Reset</button>
+            </form>
+
+
+            <span>
+            </span>
+
+        </div>
+
+        <br>
+        
+
+
+        <!-- rige di codice per listina si usa libreria Jquery + jS  -->
+        <!-- 1. jQuery BASE - CDN corretto -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <!-- 2. jQuery UI (include autocomplete) - CDN corretto -->
+        <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js"></script>
+        <!-- 3. CSS jQuery UI - CDN corretto -->
+        <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css">
+
+        <script>
+            $(document).ready(function () {
+                $("#cercaLibro").autocomplete({
+                    source: function (request, response) {
+                        $.ajax({
+                            url: "/api/utenti/cerca",
+                            data: { name: request.term },
+                            success: function (data) {
+                                response($.map(data, function (utente) {
+                                    return {
+                                        label: utente.nome,
+                                        value: utente.nome,
+                                        utente: utente
+                                    };
+                                }));
+                            }
+                        });
+                    },
+                    minLength: 2,
+                    select: function (event, ui) {
+                        renderUtenti([ui.item.utente]); // ← chiama la funzione sopra
+                    }
+
+                });
+            });
+
+            function renderUtenti(lista) {
+                const tbody = $("#tabellaUtenti");  // ← prende la tabella tramite id
+                tbody.empty();                      // ← svuota le righe vecchie
+
+                lista.forEach(function (utente) {
+                    tbody.append(`
+                                    <tr>
+                                        <td>${utente.id}</td>
+                                        <td>${utente.nome}</td>
+                                        <td>${utente.email}</td>
+                                        <td>${utente.dataIscrizione}</td>
+                                        <td>
+                                            <a href="/utenti/modifica/${utente.id}" class="btn btn-sm btn-warning">Modifica</a>
+                                            <a href="/utenti/elimina/${utente.id}" class="btn btn-sm btn-danger"
+                                                onclick="return confirm('Sei sicuro?')">Elimina</a>
+                                        </td>
+                                    </tr>
+                                `);
+                });
+            }
+
+            $('#resetBtn').on('click', function () {
+                // 1. Svuota il campo di ricerca
+                $('#cercaLibro').val('');
+
+                // 2. Ricarica la lista completa via AJAX
+                $.ajax({
+                    url: "/api/utenti", // L'endpoint che restituisce TUTTI gli utenti
+                    method: "GET",
+                    success: function (data) {
+                        renderUtenti(data); // Usa la tua funzione esistente per ridisegnare la tabella
+                    },
+                    error: function () {
+                        alert("Errore nel ripristino della lista");
+                    }
+                });
+            });
+        </script>
+
+
+
+        <!-- Codice parte originale di timelife  modific tbody id="tabellaUtenti  -->
 
         <table class="table table-hover shadow-sm bg-white">
             <thead class="table-dark">
@@ -36,7 +140,7 @@
                     <th>Azioni</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="tabellaUtenti">
                 <tr th:each="utente : ${utenti}">
                     <td th:text="${utente.id}"></td>
                     <td th:text="${utente.nome}"></td>

@@ -26,7 +26,7 @@
             </div>
             <div class="d-flex align-items-center gap-3">
                 <span class="text-light">
-                    👤 <span th:text="${username}"></span>
+                    |°| <span th:text="${username}"></span>
                 </span>
                 <form method="post" action="/logout">
                     <button type="submit" class="btn btn-outline-light btn-sm">
@@ -41,15 +41,37 @@
 
         <h2 class="mb-4">Catalogo Libri</h2>
 
-        <!-- Barra di ricerca -->
-        <form method="get" action="/libri" class="mb-4">
+        <!-- barra di ricerca opz 1 per modificare  -->
+
+        <div class="col-md-4">
+            <form th:action="@{/miei-libri}" method="get" class="input-group">
+                <input type="text" name="keyword" th:value="${keyword}" class="form-control"
+                    placeholder="Cerca titolo , Autore o ISBN...">
+                <button class="btn btn-outline-secondary" type="submit">Cerca</button>
+
+                <!-- <a th:href="@{/miei-libri}" class="btn btn-outline-danger">Reset</a> -->
+                <a th:href="@{/miei-libri(keyword='')}" class="btn btn-outline-danger">Reset</a>
+            </form>
+
+
+            <span class="risultati-count" th:if="${libri != null}" th:text="${#lists.size(libri)} + ' risultati'">
+            </span>
+
+        </div>
+
+
+
+        <!-- Barra di ricerca che si esta valiando / ce errore -->
+        <form th:action="@{/miei-libri}" method="get" class="mb-4">
             <div class="input-group">
-                <input type="text" name="cerca" class="form-control" placeholder="Cerca per titolo...">
-                <button type="submit" class="btn btn-primary">
-                    Cerca
-                </button>
+                <input type="text" name="keyword" th:value="${keyword}" class="form-control"
+                    placeholder="Cerca titolo , Autore o ISBN...">
+                <button class="btn btn-primary" type="submit">Cerca</button>
+
             </div>
         </form>
+
+
 
         <!-- Lista libri -->
         <div class="row">

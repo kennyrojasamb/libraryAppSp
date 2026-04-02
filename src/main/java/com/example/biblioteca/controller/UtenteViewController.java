@@ -19,7 +19,7 @@ public class UtenteViewController {
 
     @GetMapping
     public String lista(Model model) {
-        model.addAttribute("utenti",utenteService.findAll());
+        model.addAttribute("utenti", utenteService.findAll());
         return "utenti/lista";
     }
 
@@ -31,25 +31,32 @@ public class UtenteViewController {
 
     @GetMapping("/modifica/{id}")
     public String modificaForm(@PathVariable Long id, Model model) {
-        model.addAttribute("utente",utenteService.findById(id));
+        model.addAttribute("utente", utenteService.findById(id));
         return "utenti/form";
     }
 
     @PostMapping("/salva")
-    public String salva(@ModelAttribute Utente utente,RedirectAttributes redirectAttributes) {
-        utenteService.save(utente);
-        redirectAttributes.addFlashAttribute(
-            "successMessage", "Utente salvato con successo!");
-        return "redirect:/utenti";
+    public String salva(
+            @ModelAttribute Utente utente,
+            RedirectAttributes redirectAttributes) {
+        try {
+            utenteService.save(utente);
+            redirectAttributes.addFlashAttribute(
+                    "successMessage", "Utente salvato!");
+            return "redirect:/utenti";
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute(
+                    "errorMessage", e.getMessage());
+            return "redirect:/utenti/nuovo";
+        }
     }
 
     @GetMapping("/elimina/{id}")
-    public String elimina(@PathVariable Long id,RedirectAttributes redirectAttributes) {
+    public String elimina(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         utenteService.delete(id);
         redirectAttributes.addFlashAttribute(
-            "successMessage", "Utente eliminato con successo!");
+                "successMessage", "Utente eliminato con successo!");
         return "redirect:/utenti";
     }
 
-    
 }

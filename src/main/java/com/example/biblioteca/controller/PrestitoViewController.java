@@ -32,6 +32,15 @@ public class PrestitoViewController {
         return "prestiti/lista";
     }
 
+    @GetMapping("/attivo")
+    public String prestitoAttivo(Model model) {
+        model.addAttribute("prestiti",prestitoService.findAttivi());
+        return "prestiti/lista";
+    }
+
+
+
+
     @GetMapping("/nuovo")
     public String nuovoForm(Model model) {
         model.addAttribute("prestito", new Prestito());

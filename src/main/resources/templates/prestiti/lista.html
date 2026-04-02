@@ -26,6 +26,25 @@
             </a>
         </div>
 
+
+        <div class="col-md-4">
+
+
+            <!-- Pulsanti de Filtro Rapido / attio o no attivi -->
+            <form class="input-group">
+                <div class="btn-group mb-3" role="group">
+                    <a th:href="@{/prestiti}" class="btn btn-outline-primary btn-sm">Tutti i Prestiti</a>
+                    <a th:href="@{/prestiti/attivo}" class="btn btn-outline-primary btn-sm">Solo Attivi</a>
+                </div>
+            </form>
+            <!--  pulsante utiliza endpont -->
+
+
+            <span class="risultati-count" th:if="${prestiti != null}" th:text="${#lists.size(prestiti)} + ' risultati'">
+            </span>
+
+        </div>
+
         <table class="table table-hover shadow-sm bg-white">
             <thead class="table-dark">
                 <tr>
@@ -50,7 +69,7 @@
                             Restituito
                         </span>
                         <span th:if="${prestito.dataRestituzioneEffettiva == null}" class="badge bg-danger">
-                            ⏳ In corso
+                            In corso
                         </span>
                     </td>
                     <td>

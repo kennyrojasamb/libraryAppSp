@@ -502,7 +502,8 @@ nav {
 
 .hero-sub,
 .hero-sottotitolo {
-    font-size: 17px;
+    font-size: clamp(5px, 3vw, 14px);
+    
     color: var(--gray);
     line-height: 1.6;
     margin-bottom: 32px;

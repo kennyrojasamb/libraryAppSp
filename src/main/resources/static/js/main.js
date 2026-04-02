@@ -625,3 +625,52 @@ async function init() {
 }
 
 document.addEventListener('DOMContentLoaded', init);
+
+
+
+//login gestire l'errore
+document.addEventListener('DOMContentLoaded', function() {
+    // Prende i parametri dall'URL (es. ?error o ?logout)
+    const urlParams = new URLSearchParams(window.location.search);
+
+    // Se nell'URL c'è "error", mostra il box rosso
+    if (urlParams.has('error')) {
+        document.getElementById('error-msg').style.display = 'block';
+    }
+
+    // Se nell'URL c'è "logout", mostra il box verde
+    if (urlParams.has('logout')) {
+        document.getElementById('logout-msg').style.display = 'block';
+    }
+});
+
+//confornta la paswo e user
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault(); // Evita il ricaricamento della pagina
+
+    const userIn = e.target.username.value;
+    const passIn = e.target.password.value;
+    const errorMsg = document.getElementById('error-msg');
+
+    try {
+        // 1. Chiamata all'API per ottenere la lista utenti
+        const response = await fetch('http://localhost:8095/api/utenti');
+        const utenti = await response.json();
+
+        // 2. Cerca l'utente che corrisponde a username E password
+        const utenteValido = utenti.find(u => u.username === userIn && u.password === passIn);
+
+        if (utenteValido) {
+            // Successo! Salva i dati in locale e vai al catalogo
+            localStorage.setItem('utenteLoggato', JSON.stringify(utenteValido));
+            window.location.href = '/catalogo';
+        } else {
+            // Errore: mostra il messaggio nel tuo div HTML
+            errorMsg.style.display = 'block';
+        }
+    } catch (error) {
+        console.error("Errore di connessione all'API:", error);
+        alert("Servizio non disponibile, riprova più tardi.");
+    }
+});

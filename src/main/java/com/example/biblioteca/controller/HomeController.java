@@ -24,7 +24,7 @@ public class HomeController {
                 this.utenteService = utenteService;
                 this.prestitoService = prestitoService;
         }
-
+ 
         @GetMapping("/")
         public String home(Model model, Authentication authentication) {
 

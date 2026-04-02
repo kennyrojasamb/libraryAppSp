@@ -7,6 +7,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import lombok.Data;
@@ -23,7 +24,6 @@ public class Utente {
     @Column(nullable = false)
     private String nome;
 
-    
     @Email(message = "Email non valida")
     @Column(nullable = false, unique = true)
     private String email;
@@ -36,6 +36,10 @@ public class Utente {
 
     @Column(nullable = false)
     private String password;
-    
+
+    @PrePersist
+    protected void onCreate() {
+        this.dataIscrizione = LocalDate.now();
+    }
 
 }

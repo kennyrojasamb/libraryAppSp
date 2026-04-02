@@ -25,13 +25,13 @@ public class LibroService {
 
         try {
             // save() gestisce sia INSERT che UPDATE automaticamente
-            libroRepository.save(libro);
+            return libroRepository.save(libro);
         } catch (DataIntegrityViolationException e) {
             // Se il DB dice "Unique constraint violation", lanciamo il nostro errore
             throw new RuntimeException("L'ISBN " + libro.getIsbn() + " è già presente in archivio!");
         }
 
-        return libroRepository.save(libro);
+        //return libroRepository.save(libro);
     }
 
     // READ

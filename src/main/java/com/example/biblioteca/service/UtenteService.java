@@ -27,6 +27,8 @@ public class UtenteService {
         return utenteRepository.findAll();
     }
 
+    
+
     public Utente findById(Long id) {
         return utenteRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException(
@@ -46,16 +48,21 @@ public class UtenteService {
                         "Utente non trovato: " + username));
     }
 
+          //creado un metodo per cercare utente con nome, rsispodne list perch possono erre piu de uno 
+    public List<Utente> findByName(String name) {
+        return utenteRepository.findByNomeContainingIgnoreCase(name);
+    }
+
+
+
+
     //CREATE
 
 
     //bliobiotecario per creare utenti - senza credenziali web
     public Utente save (Utente utente){
-        if (utenteRepository.existsByEmail(
-                utente.getEmail())) {
-            throw new RuntimeException(
-                    "Email già registrata: "
-                            + utente.getEmail());
+        if (utenteRepository.existsByEmail(utente.getEmail())) {
+            throw new RuntimeException("Email già registrata: "+ utente.getEmail());
         }
         return utenteRepository.save(utente);
 
@@ -64,10 +71,8 @@ public class UtenteService {
     // usato dalla registrazione pubblica web
     // con username e password
     public Utente registra(Utente utente) {
-        if (utenteRepository.existsByEmail(
-                utente.getEmail())) {
-            throw new RuntimeException(
-                    "Email già registrata!");
+        if (utenteRepository.existsByEmail(utente.getEmail())) {
+            throw new RuntimeException("Email già registrata!");
         }
         if (utenteRepository.existsByUsername(
                 utente.getUsername())) {
@@ -87,13 +92,37 @@ public class UtenteService {
 
     //UPDATE
 
-    public Utente update (Long id, Utente utenteAggiornato){
-        Utente utente = findById(id);
-        utente.setNome(utenteAggiornato.getNome());
-        utente.setEmail(utenteAggiornato.getEmail());
-        return utenteRepository.save(utente);
+    // public Utente update (Long id, Utente utenteAggiornato){
+    //     Utente utente = findById(id);
+    //     utente.setNome(utenteAggiornato.getNome());
+    //     utente.setEmail(utenteAggiornato.getEmail());
+    //     utente.setUsername(utenteAggiornato.getUsername());
+    //     utente.setPassword(utenteAggiornato.getPassword());
+    //     return utenteRepository.save(utente);
 
+    // }
+
+    public Utente update(Long id, Utente utenteAggiornato) {
+     Utente utente = findById(id);
+    utente.setNome(utenteAggiornato.getNome());
+    utente.setEmail(utenteAggiornato.getEmail());
+
+    // aggiorna username solo se non è vuoto
+    if (utenteAggiornato.getUsername() != null &&
+            !utenteAggiornato.getUsername().isEmpty()) {
+        utente.setUsername(utenteAggiornato.getUsername());
     }
+
+    if (utenteAggiornato.getPassword() != null &&
+            !utenteAggiornato.getPassword().isEmpty()) {
+        utente.setPassword(
+            passwordEncoder.encode(
+                utenteAggiornato.getPassword()));
+    }
+
+
+    return utenteRepository.save(utente);
+}
 
 
     //DELETE

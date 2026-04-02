@@ -1,5 +1,6 @@
 package com.example.biblioteca.controller;
 
+
 import com.example.biblioteca.model.Utente;
 import com.example.biblioteca.service.UtenteService;
 import jakarta.validation.Valid;
@@ -23,6 +24,12 @@ public class UtenteController {
     public ResponseEntity<List<Utente>> findAll() {
         return ResponseEntity.ok(utenteService.findAll());
     }
+    // get /api/utenti/cerca
+    @GetMapping("/cerca")
+    public ResponseEntity<List<Utente>> findByName(@RequestParam String name) {
+        return ResponseEntity.ok(utenteService.findByName(name));
+    }
+
 
     // GET /api/utenti/1
     @GetMapping("/{id}")

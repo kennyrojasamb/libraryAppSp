@@ -21,6 +21,8 @@ public class AutoreController {
         this.autoreService = autoreService;
     }
 
+    // operation serve solo per mappare con endpoint swagger 
+
     // GET /api/autori
     @GetMapping
     @Operation(summary = "Lista tutti gli autori" ,description = "fa una lista dei autore - --esempio")

@@ -73,4 +73,12 @@ public class UtenteAreaController {
                                 authentication.getName());
                 return "utenti/miei-prestiti";
         }
+
+        @GetMapping("/miei-libri")
+        public String lista(@RequestParam(name = "keyword", required = false) String keyword, Model model) {
+                model.addAttribute("libri", libroService.findByTitoloOrIsbnOrAutore(keyword));
+                model.addAttribute("keyword", keyword);
+
+                return "utenti/home-utenti";
+        }
 }

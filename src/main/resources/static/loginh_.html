@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+
+<head>
+    <meta charset="UTF-8">
+    <title>Accedi - Biblioteca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/biblioteca.css" rel="stylesheet">
+    <script src="/js/bcrypt.min.js"></script>
+</head>
+
+<body class="login-page">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+
+                <div class="card login-card">
+                    <div class="card-header">
+                        Biblioteca
+                    </div>
+                    <div class="card-body p-4 form-biblioteca">
+
+                        <!-- Messaggio Errore -->
+                        <div id="error-msg" class="alert alert-danger mb-3" style="display: none;">
+                            ❌ Username o password errati!
+                        </div>
+
+                        <!-- Messaggio Logout -->
+                        <div id="logout-msg" class="alert alert-success mb-3" style="display: none;">
+                            ✅ Logout effettuato con successo!
+                        </div>
+
+
+                        <form id="loginForm">
+
+                            <div class="mb-3">
+                                <label>Username</label>
+                                <input type="text" name="username" class="form-control" required autofocus>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Password</label>
+                                <input type="password" name="password" class="form-control" required>
+                            </div>
+
+                            <button type="submit" class="btn-oro w-100 py-2">
+                                ° Accedi
+                            </button>
+
+                            <div class="text-center mt-3">
+                                <small class="text-muted">
+                                    Non hai un account?
+                                    <a href="/registrati" style="color: var(--oro);">
+                                        Registrati
+                                    </a>
+                                </small>
+                            </div>
+                            <div class="text-center mt-2">
+                                <small>
+                                    <a href="/home.html" class="text-muted">
+                                        ← Torna al catalogo
+                                    </a>
+                                </small>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    
+
+    <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault(); // Blocca il ricaricamento della pagina
+
+        // Prendi i dati inseriti dall'utente nel form
+        const userIn = e.target.username.value;
+        const passIn = e.target.password.value;
+        const errorMsg = document.getElementById('error-msg');
+        
+        // Riferimento alla libreria bcrypt scaricata nel punto 1
+        const bcrypt = dcodeIO.bcrypt;
+
+        try {
+            // 1. Chiamata all'API per scaricare la lista di tutti gli utenti
+            // NOTA: Cambia l'URL se la tua API usa una porta diversa da 8080
+            const response = await fetch('http://localhost:8095/api/utenti');
+            
+            if (!response.ok) {
+                throw new Error("Errore nel recupero degli utenti dall'API");
+            }
+
+            const utenti = await response.json();
+
+            // 2. Cerchiamo se esiste un utente con lo stesso username inserito
+            const utenteTrovato = utenti.find(u => u.username === userIn);
+
+            if (utenteTrovato) {
+                // 3. CONFRONTO MAGICO: 
+                // Usiamo bcrypt per vedere se la password in chiaro (passIn) 
+                // corrisponde all'hash criptato nel database (utenteTrovato.password)
+                const passwordCorretta = bcrypt.compareSync(passIn, utenteTrovato.password);
+
+                if (passwordCorretta) {
+                    // LOGIN SUCCESSO!
+                    console.log("Accesso eseguito per:", utenteTrovato.username);
+                    
+                    // Salviamo l'utente nel browser per usarlo nelle altre pagine
+                    localStorage.setItem('utenteLoggato', JSON.stringify(utenteTrovato));
+                    
+                    // Vai alla pagina del catalogo
+                    window.location.href = 'catalogoutente.html';
+                } else {
+                    // Password sbagliata
+                    errorMsg.style.display = 'block';
+                }
+            } else {
+                // Username non trovato
+                errorMsg.style.display = 'block';
+            }
+
+        } catch (error) {
+            console.error("Errore critico:", error);
+            alert("Impossibile connettersi all'API. Assicurati che Spring Boot sia avviato.");
+        }
+    });
+</script>
+
+</body>
+
+</html>

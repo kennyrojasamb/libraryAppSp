@@ -21,15 +21,15 @@
                     <div class="card-body p-4 form-biblioteca">
 
                         <div th:if="${param.error}" class="alert alert-danger mb-3">
-                            ❌ Username o password errati!
+                            Username o password errati!
                         </div>
                         <div th:if="${param.logout}" class="alert alert-success mb-3">
-                            ✅ Logout effettuato con successo!
+                            Logout effettuato con successo!
                         </div>
                         <div th:if="${successMessage}" class="alert alert-success mb-3" th:text="${successMessage}">
                         </div>
 
-                        <form method="post" action="/login">
+                        <form method="post" th:action="@{/login}">
 
                             <div class="mb-3">
                                 <label>Username</label>
@@ -55,7 +55,7 @@
                             </div>
                             <div class="text-center mt-2">
                                 <small>
-                                    <a href="/catalogo" class="text-muted">
+                                    <a href="/" class="text-muted">
                                         ← Torna al catalogo
                                     </a>
                                 </small>

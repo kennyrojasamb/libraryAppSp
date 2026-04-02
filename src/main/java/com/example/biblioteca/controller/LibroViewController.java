@@ -28,7 +28,7 @@ public class LibroViewController {
         model.addAttribute("keyword", keyword);
 
         return "libri/lista";
-    }
+    } 
 
     // modelo per cerca tutto
     // @GetMapping

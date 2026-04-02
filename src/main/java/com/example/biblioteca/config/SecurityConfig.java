@@ -33,6 +33,7 @@ public class SecurityConfig {
                                                                 "/js/**",
                                                                 "/images/**",
                                                                 "/home",
+                                                                "/", // questo permete de intrare in home/ e no ha /login
                                                                 "/catalogoAut",
                                                                 "/home.html")
                                                 .permitAll()
@@ -55,6 +56,7 @@ public class SecurityConfig {
                                                                 "/miei-prestiti/**",
                                                                 "/prenota/**",
                                                                 "/profilo/**",
+                                                                "/libri/**",
                                                                 "/utenti/**")
                                                 .hasAnyRole("ADMIN", "USER", "UTENTE")
 
